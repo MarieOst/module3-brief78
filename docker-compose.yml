@@ -1,0 +1,37 @@
+services:
+  postgres-pgvector-med:
+    image: pgvector/pgvector:pg16
+    container_name: iatos-med-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: med_admin
+      POSTGRES_PASSWORD: med_secure_pwd_2026
+      POSTGRES_DB: iatos_med_rag
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata_med_brief8:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U med_admin -d iatos_med_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Interface web pgAdmin 4 (optionnelle pour inspecter les tables et les vecteurs)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: iatos-pgadmin-brief8
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@iatos.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5053:80"
+    depends_on:
+      postgres-pgvector-med:
+        condition: service_healthy
+
+volumes:
+  pgdata_med_brief8:
+    driver: local
+
