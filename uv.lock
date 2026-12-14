@@ -152,7 +152,7 @@ wheels = [
 [[package]]
 name = "atlas-module-3-brief-8"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "fairlearn" },
     { name = "fastapi" },
